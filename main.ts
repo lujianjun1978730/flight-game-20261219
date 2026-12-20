@@ -1,44 +1,41 @@
-// LANTERN LINE hand-in entry point.
+// LANTERN LINE — submission assembler (resubmission build).
 //
-// The playable game lives in game/ as static files and its renders in
-// screenshots/. Running this file assembles the submission directory the
-// make.fun gate scores: it copies those two trees into the output directory
-// and writes dossier.json beside them, built by the vendored library from
-// exactly the copied files so the dossier always describes what was handed
-// in. The output directory comes from MAKEFUN_OUTPUT_DIR when set (local
-// runs, e.g. `MAKEFUN_OUTPUT_DIR=out node main.ts`) and defaults to /output,
-// where the scorer mounts its collection directory.
+// The game itself is static: game/ holds the playable pages and
+// screenshots/ the four renders. This entry point gathers both trees
+// into the output folder the scorer collects, then asks the vendored
+// dossier builder to describe exactly those gathered files, so the
+// dossier can never drift from the hand-in. MAKEFUN_OUTPUT_DIR picks
+// the folder for local runs; the scorer's mount, /output, is default.
 //
-// The caps below are the bounty's gate caps. Only text_max_bytes shapes the
-// dossier bytes; the screenshot and game-tree caps only refuse an entry that
-// is past them, which is what we want locally too: fail here, not at scoring.
+// Caps mirror the bounty gate: text_max_bytes bounds the dossier,
+// the rest simply refuse an over-size entry here instead of there.
 
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const repoRoot = dirname(fileURLToPath(import.meta.url));
-const outputDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
+const here = dirname(fileURLToPath(import.meta.url));
+const out = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 
-mkdirSync(outputDir, { recursive: true });
+mkdirSync(out, { recursive: true });
 
-// Refresh the two handed-in trees from scratch so a re-run never leaves stale
-// files from an earlier build in the submission. When the output directory is
-// the repository itself there is nothing to copy: the trees are already home.
-if (outputDir !== repoRoot) {
+// Copy fresh each run; stale files from an older build must not ride
+// along. Pointing output at the repo itself needs no copying at all.
+if (out !== here) {
   for (const tree of ['game', 'screenshots']) {
-    const destination = join(outputDir, tree);
-    rmSync(destination, { recursive: true, force: true });
-    cpSync(join(repoRoot, tree), destination, { recursive: true });
+    const target = join(out, tree);
+    rmSync(target, { recursive: true, force: true });
+    cpSync(join(here, tree), target, { recursive: true });
   }
 }
 
-const dossier = buildDossier(outputDir, {
+const dossier = buildDossier(out, {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
   game_max_files: 993,
   game_max_bytes: 50331648,
 });
 
-writeFileSync(join(outputDir, 'dossier.json'), dossier);
+writeFileSync(join(out, 'dossier.json'), dossier);
+console.log(`LANTERN LINE ready: dossier ${dossier.length} bytes at ${join(out, 'dossier.json')}`);
