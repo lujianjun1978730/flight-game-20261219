@@ -1,0 +1,22 @@
+*{box-sizing:border-box}body{margin:0;background:#0a1420;font-family:Georgia,serif;color:#f3e9d2}
+#app{position:relative;width:1280px;height:800px;margin:0 auto}canvas{display:block}
+.hidden{display:none!important}
+#hud{position:absolute;inset:0;pointer-events:none}
+#obj{position:absolute;top:14px;left:16px;background:rgba(8,18,30,.72);border:1px solid #c9a45c;border-radius:10px;padding:10px 14px;max-width:430px;font-size:15px;line-height:1.35}
+#obj b{color:#ffd98a;font-size:18px}
+#gauges{position:absolute;top:14px;right:16px;background:rgba(8,18,30,.72);border:1px solid #c9a45c;border-radius:10px;padding:10px 14px;font-family:ui-monospace,monospace;font-size:15px;line-height:1.5;min-width:230px}
+.bar{height:9px;background:#26384d;border-radius:5px;overflow:hidden;margin:2px 0 6px}.bar i{display:block;height:100%}
+#log{position:absolute;left:16px;bottom:44px;background:rgba(8,18,30,.72);border-left:3px solid #ffd98a;padding:8px 12px;font-style:italic;max-width:520px}
+#hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:#cfe0f2;text-shadow:0 1px 3px #000}
+#panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.card{background:rgba(10,22,38,.92);border:2px solid #c9a45c;border-radius:16px;padding:26px 34px;max-width:920px;max-height:760px;overflow:auto;text-align:center;box-shadow:0 18px 60px #000a}
+h1{margin:0;font-size:56px;letter-spacing:6px;color:#ffd98a}h2{color:#ffd98a;margin:6px 0}
+.sub{font-style:italic;color:#bcd2ea}.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.stat{background:#16283f;border:1px solid #c9a45c;border-radius:10px;padding:8px 14px}.stat b{display:block;font-size:24px;color:#ffd98a}
+button{background:#c9a45c;color:#14202f;border:0;border-radius:10px;padding:11px 22px;font-size:17px;font-family:inherit;cursor:pointer;margin:5px;font-weight:bold}
+button:hover{background:#ffd98a}button.ghost{background:#26384d;color:#f3e9d2}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:left;margin:12px 0}
+.pick{background:#16283f;border:1px solid #46617f;border-radius:10px;padding:10px;cursor:pointer;font-size:14px}
+.pick.sel{border-color:#ffd98a;background:#22395a}.pick b{color:#ffd98a}
+table{margin:10px auto;border-collapse:collapse}td,th{padding:5px 14px;border-bottom:1px solid #33475f;text-align:left}
+.small{font-size:13px;color:#bcd2ea}
